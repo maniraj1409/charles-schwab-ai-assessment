@@ -114,4 +114,13 @@ To check that the AI-written tests are meaningful and not just passing, the code
 
 ### D. My manual review
 
-_[Fill in: which files you read line by line, anything you changed, and anything you questioned or rejected.]_
+Ran python -m pytest -v locally: 27 passed.
+Ran python -m waitlist and confirmed the demo output matches the documented policy.
+Manual scenario in the Python shell: capacity 2, alice and bob enrolled, carol, dave and erin waitlisted. Dropped bob, and carol was promoted (FIFO). Repeated it with carol made ineligible first: carol was removed and logged, and dave was promoted.
+
+### My decisions:
+I rejected CSV storage (my own idea) after weighing the corruption risk. Persistence is listed as a limitation.
+I wanted to remove ineligible users from waitlist 
+
+### What I relied on the AI for, and how I checked it:
+The AI wrote the code and tests. To make sure the tests weren't just passing, the AI injected 7 deliberate bugs. I reviewed the results: every bug was caught, and one exposed an infinite loop in a skip-and-keep design, which confirmed our policy choice.
