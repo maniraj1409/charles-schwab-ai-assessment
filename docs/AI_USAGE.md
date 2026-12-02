@@ -57,11 +57,8 @@ No credentials, secrets or personal data were included in any prompt. Learner ID
 
 | AI choice | Decision | My reasoning |
 |---|---|---|
-| Re-check eligibility at promotion, plus `update_completed_courses()` to simulate eligibility changing | _[Accept / Edit / Reject]_ | _[fill in]_ |
-| Duplicate enroll returns `ok=True` with no change (idempotent), not an error | _[ ]_ | _[ ]_ |
-| Dropping a **waitlisted** learner removes them from the waitlist (`LEFT_WAITLIST`) | _[ ]_ | _[ ]_ |
-| Unknown learner = `INVALID_REQUEST`, not logged as an eligibility rejection | _[ ]_ | _[ ]_ |
-| Single lock per offering (not finer-grained locking) | _[ ]_ | _[ ]_ |
+| Re-check eligibility at promotion, plus `update_completed_courses()` to simulate eligibility changing | Accepted | Eligibility can change while a learner waits. Without a re-check, an ineligible learner could be promoted, which breaks AC4. The helper is needed to test that rule_ |
+| Single lock per offering (not finer-grained locking) | Accepted | Simplest correct option for one offering. Finer-grained locks add deadlock risk with no benefit at this size. Multi-instance limits are listed in the README |
 
 ---
 
